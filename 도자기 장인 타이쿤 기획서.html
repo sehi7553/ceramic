@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도자기 장인 타이쿤 기획서</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2b1d16; --paper:#f3e2bd; --fire:#c4421f; --celadon:#5f8f7b;
+  --clay:#b5714a; --wood:#6b4428; --muted:#6d5a4c; --line:#d8c39a; --ok:#2f6b45;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#efe0c0;color:var(--ink);font-family:'Gowun Dodum',sans-serif;line-height:1.65}
+body{padding:28px 16px 80px}
+.wrap{max-width:980px;margin:0 auto}
+header.hero{
+  background:var(--paper);border:4px solid var(--ink);padding:28px 28px 22px;margin-bottom:22px;
+}
+.kicker{letter-spacing:.12em;font-size:13px;color:var(--muted);margin:0 0 6px}
+h1{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:42px;line-height:1.15;margin:0 0 10px;color:var(--fire)}
+.sub{margin:0;font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:2px solid var(--ink);background:#fff;padding:4px 10px;font-size:13px}
+nav.toc{background:#fff8ea;border:3px solid var(--ink);padding:14px 18px;margin-bottom:22px}
+nav.toc ol{margin:8px 0 0;padding-left:20px}
+nav.toc a{color:var(--ink)}
+section{background:var(--paper);border:4px solid var(--ink);padding:22px 24px;margin-bottom:18px}
+h2{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:28px;margin:0 0 12px;color:var(--ink)}
+h3{margin:20px 0 8px;font-size:18px}
+p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;background:#fff8ea;font-size:15px}
+th,td{border:2px solid var(--ink);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#e7d3a4}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.card{background:#fff8ea;border:3px solid var(--ink);padding:12px}
+.card b{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.step{background:#fff;border:3px solid var(--ink);padding:8px 10px;min-width:110px;text-align:center}
+.arrow{font-family:'Black Han Sans',sans-serif;color:var(--fire)}
+.pass{color:var(--ok);font-weight:700}
+.warn{color:var(--fire);font-weight:700}
+.note{background:#fff;border-left:6px solid var(--celadon);padding:10px 12px;margin:10px 0}
+.bad{background:#fff;border-left:6px solid var(--fire);padding:10px 12px;margin:10px 0}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+@media (max-width:760px){
+  h1{font-size:32px}
+  .grid{grid-template-columns:1fr}
+  section,header.hero{padding:16px}
+  section{overflow-x:auto}
+  table{min-width:560px}
+  th,td{white-space:nowrap}
+  td:last-child,th:last-child{white-space:normal}
+}
+@media print{
+  body{background:#fff;padding:0}
+  section,header.hero,nav.toc{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <p class="kicker">SEHE GAMES · GAME DESIGN DOCUMENT</p>
+  <h1>도자기 장인 타이쿤</h1>
+  <p class="sub">저해상도 3D 일인칭 도예 타이쿤. 물레에서 빚고, 마음에 안 들면 깨고, 가마 불을 맞춰 구운 뒤 손님에게 판다.</p>
+  <div class="meta">
+    <span class="chip">문서 버전 0.1</span>
+    <span class="chip">작성일 2026-12-23</span>
+    <span class="chip">기준 빌드: 도자기 장인 타이쿤.html</span>
+    <span class="chip">장르: 캐주얼 타이쿤 / 손맛 시뮬</span>
+    <span class="chip">플랫폼: 브라우저 (PC·모바일)</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <b>목차</b>
+  <ol>
+    <li><a href="#one">한 줄 소개와 목표</a></li>
+    <li><a href="#now">현재 빌드 현황</a></li>
+    <li><a href="#loop">핵심 루프</a></li>
+    <li><a href="#play">시스템 상세</a></li>
+    <li><a href="#econ">경제와 성장</a></li>
+    <li><a href="#qa">플레이 테스트 결과</a></li>
+    <li><a href="#ux">화면·조작·연출</a></li>
+    <li><a href="#gap">현재 공백과 우선 과제</a></li>
+    <li><a href="#road">로드맵</a></li>
+    <li><a href="#tech">기술 사양</a></li>
+  </ol>
+</nav>
+
+<section id="one">
+  <h2>1. 한 줄 소개와 목표</h2>
+  <p>플레이어는 길거리 노점에서 시작해 흙을 빚고, 가마에 넣고, 그림을 그려 손님에게 판다. 돈이 모이면 동네 공방, 인사동 갤러리로 작업장을 옮긴다.</p>
+  <div class="grid">
+    <div class="card"><b>손맛</b>흙을 밀고 당기는 조작이 바로 형태로 보여야 한다.</div>
+    <div class="card"><b>판단</b>마음에 안 들면 깨고 다시 한다. 실패가 코미디다.</div>
+    <div class="card"><b>장사</b>잘 만든 작품일수록 손님이 사고, 작업장이 커진다.</div>
+  </div>
+  <h3>타깃</h3>
+  <ul>
+    <li>짧은 세션의 캐주얼 플레이어. 한 점 제작에 약 30~60초.</li>
+    <li>모바일 브라우저에서도 한 손 또는 두 손 터치로 플레이 가능해야 한다.</li>
+    <li>한국어 UI. 화폐 단위는 냥.</li>
+  </ul>
+  <h3>이번 문서의 범위</h3>
+  <p>현재 단일 HTML 프로토타입을 실제로 플레이한 결과를 바탕으로, 이미 돌아가는 규칙과 앞으로 다듬을 기획을 한곳에 정리한다.</p>
+</section>
+
+<section id="now">
+  <h2>2. 현재 빌드 현황</h2>
+  <p>현재 빌드는 파일 하나(`도자기 장인 타이쿤.html`)로 실행된다. 타이틀 화면 없이 바로 물레 작업이 시작된다.</p>
+  <table>
+    <tr><th>항목</th><th>현재 구현</th></tr>
+    <tr><td>시점</td><td>고정 카메라. 작업대와 물레를 내려다보는 구도</td></tr>
+    <tr><td>제작</td><td>반지름 10단 원통을 드래그로 성형, 윗부분 드래그로 높이 조절</td></tr>
+    <tr><td>파기</td><td>“이게 아니야!” 외침 → 망치 스윙 → 파편</td></tr>
+    <tr><td>소성</td><td>온도 바를 초록 구간에 맞추는 홀드 미니게임. 제한 시간 약 8초 분량의 진행도</td></tr>
+    <tr><td>채색</td><td>12색 + 직접 고르기 + 지우개 + 붓 크기 + 좌우 회전</td></tr>
+    <tr><td>판매</td><td>판매대 4칸. 손님이 걸어와 품질을 보고 사거나 거절</td></tr>
+    <tr><td>성장</td><td>길거리 노점 → 동네 공방 300냥 → 인사동 갤러리 1000냥</td></tr>
+    <tr><td>저장</td><td>localStorage `pot`에 돈과 작업장 단계만 저장</td></tr>
+  </table>
+  <div class="note">핵심 루프는 이미 한 바퀴 돈다. 테스트에서 성형, 소성 성공, 채색, 진열, 판매, 이사까지 확인했다.</div>
+</section>
+
+<section id="loop">
+  <h2>3. 핵심 루프</h2>
+  <div class="flow">
+    <div class="step">흙 올리기</div><div class="arrow">→</div>
+    <div class="step">물레 성형</div><div class="arrow">→</div>
+    <div class="step">가마 소성</div><div class="arrow">→</div>
+    <div class="step">채색</div><div class="arrow">→</div>
+    <div class="step">판매대 진열</div><div class="arrow">→</div>
+    <div class="step">손님 판매</div><div class="arrow">→</div>
+    <div class="step">작업장 이사</div>
+  </div>
+  <ul>
+    <li>성형이 마음에 안 들면 언제든 깨고 새 흙으로 돌아간다.</li>
+    <li>가마에서 균열이 가득 차면 작품이 깨지고, 다시 흙부터 시작한다.</li>
+    <li>판매대가 가득 차면 손님을 기다리거나, 가장 오래된 작품을 깨고 자리를 비운다.</li>
+    <li>판매 중에도 다음 흙을 바로 빚을 수 있다. 작업과 장사가 동시에 돌아간다.</li>
+  </ul>
+  <h3>한 점의 목표 시간</h3>
+  <table>
+    <tr><th>단계</th><th>목표</th><th>테스트에서 확인된 시간</th></tr>
+    <tr><td>성형</td><td>10~20초</td><td>조작 즉시 반영. 형태를 잡는 데는 수 초면 충분</td></tr>
+    <tr><td>소성 성공</td><td>약 8~10초</td><td>숙련 조작 시 약 9.0초, 균열 0</td></tr>
+    <tr><td>소성 실패</td><td>빠른 실패</td><td>불을 전혀 때지 않으면 약 6.0초 만에 균열 100%</td></tr>
+    <tr><td>채색</td><td>10~25초</td><td>완료 버튼은 시작 후 1.5초 뒤 활성화</td></tr>
+    <tr><td>손님</td><td>3~15초 대기</td><td>첫 손님 대기 5초, 이후 3~15초. 작품 앞에서 2.5초 살펴봄</td></tr>
+  </table>
+</section>
+
+<section id="play">
+  <h2>4. 시스템 상세</h2>
+
+  <h3>4.1 물레 성형</h3>
+  <ul>
+    <li>시작 형태는 반지름 0.5, 높이 0.9의 원통이다.</li>
+    <li>누른 지점의 높이에 해당하는 단의 반지름을, 화면 중심에서 손가락까지의 거리로 맞춘다.</li>
+    <li>반지름 범위는 0.15~0.95. 인접 단은 가중치 1 / 0.55 / 0.2로 함께 따라온다.</li>
+    <li>입구 근처(윗부분 약 12%)를 위아래로 끌면 높이가 0.4~1.7로 바뀐다.</li>
+    <li>성형 중에는 양손이 해당 높이에 나타난다.</li>
+  </ul>
+  <div class="note">테스트에서 배를 불리고 목을 좁히자 반지름이 0.83 / 0.23 수준까지 벌어졌고, 병 형태가 바로 읽혔다. 높이 드래그도 0.90에서 1.30으로 동작했다.</div>
+
+  <h3>4.2 파기</h3>
+  <ul>
+    <li>“이게 아니야!”를 누르면 화면 중앙에 말풍선이 뜨고, 효과음과 한국어 음성 합성이 재생된다.</li>
+    <li>약 0.9초 뒤 망치가 휘둘러지고, 작품이 36개 파편으로 흩어진다.</li>
+    <li>가마 실패 시에도 같은 파편 연출이 나오며, 이때 파편 색은 소성 중인 주황이다.</li>
+  </ul>
+
+  <h3>4.3 가마 소성</h3>
+  <ul>
+    <li>온도는 0~100. 버튼을 누르고 있으면 초당 +38, 떼면 초당 -28.</li>
+    <li>목표 구간 중심은 `58 + 20×sin(t×0.8)`로 위아래 움직이고, 폭은 26이다.</li>
+    <li>구간 안에 있으면 진행도가 초당 1/8씩 찬다. 약 8초를 맞춰야 성공한다.</li>
+    <li>시작 2초 이후 구간을 벗어나면 균열이 초당 1/4씩 찬다. 약 4초를 벗어나면 실패한다.</li>
+    <li>성공하면 작품이 흰 바탕으로 바뀌고 채색 단계로 넘어간다.</li>
+  </ul>
+  <div class="bad">현재 가마는 3D 오브젝트가 없다. 작품은 계속 물레 위에 있고, 색만 주황으로 바뀐다. 플레이어는 상단 게이지만 보고 불을 조절한다.</div>
+
+  <h3>4.4 채색</h3>
+  <ul>
+    <li>작품 표면은 256×128 캔버스 텍스처다. 레이캐스트로 UV를 찍어 선을 그린다.</li>
+    <li>기본 12색, 컬러 피커, 지우개, 붓 크기 2~24.</li>
+    <li>좌우 회전 버튼으로 뒷면도 그릴 수 있다.</li>
+    <li>품질에는 점 개수와 사용한 색 가짓수가 들어간다. 대충 칠해도 되고, 공들여 칠할수록 점수가 오른다.</li>
+  </ul>
+
+  <h3>4.5 품질과 손님</h3>
+  <p>품질 식은 아래와 같다.</p>
+  <p><b>품질 = 0.15 + (최대반지름-최소반지름)×0.6 + max(0, 1-울퉁불퉁함)×0.15 + min(점/120, 1)×0.2 + min(사용색, 5)×0.04</b></p>
+  <ul>
+    <li>손님 판정값 = 품질 + 난수×0.4 - 0.2. 즉 품질 기준 ±0.2.</li>
+    <li>판정값이 0.6을 넘으면 구매. 0.95를 넘으면 “이건 작품이네요!!”</li>
+    <li>거절 시 품질이 매우 낮으면 “아~ 영 별로노”, 아니면 “음… 좀 더 둘러볼게요”.</li>
+    <li>판매가 = round((30 + 판정값³×180) × 작업장 배율)</li>
+  </ul>
+  <table>
+    <tr><th>작품 상태</th><th>품질</th><th>구매 가능성</th><th>품질 기준 참고가</th></tr>
+    <tr><td>기본 원통, 채색 없음</td><td>0.30</td><td class="warn">절대 안 삼</td><td>35냥</td></tr>
+    <tr><td>형태만 다듬음</td><td>0.53</td><td>가끔 삼</td><td>57냥</td></tr>
+    <tr><td>형태 + 가벼운 채색</td><td>0.76</td><td>대체로 삼</td><td>108냥</td></tr>
+    <tr><td>형태 + 충분한 채색</td><td>0.93</td><td class="pass">항상 삼</td><td>175냥</td></tr>
+  </table>
+  <div class="note">테스트 판매 사례: 품질 0.741 작품이 141냥에, 품질 0.85 작품이 154냥과 125냥에 팔렸다. 채색을 거의 안 한 기본 원통은 “아~ 영 별로노”로 거절되고 판매대에 남았다.</div>
+
+  <h3>4.6 판매대</h3>
+  <ul>
+    <li>슬롯 4칸. 작품은 0.65 크기로 뒤쪽 진열대에 올라간다.</li>
+    <li>가득 차면 “다시 올리기”와 “제일 오래된 것 깨기”가 나온다.</li>
+    <li>손님은 진열된 작품 중 하나를 무작위로 고른다.</li>
+  </ul>
+</section>
+
+<section id="econ">
+  <h2>5. 경제와 성장</h2>
+  <table>
+    <tr><th>작업장</th><th>이사 비용</th><th>판매 배율</th><th>공간 연출</th></tr>
+    <tr><td>길거리 노점</td><td>0냥</td><td>1.0</td><td>하늘, 천막, 뒤편 건물 상자</td></tr>
+    <tr><td>동네 공방</td><td>300냥</td><td>1.6</td><td>실내 벽, 선반 위 견본 도자기</td></tr>
+    <tr><td>인사동 갤러리</td><td>1000냥</td><td>2.6</td><td>흰 벽, 검은 선반, 좌대 위 금색 구체</td></tr>
+  </table>
+  <h3>성장 감각</h3>
+  <ul>
+    <li>잘 만든 작품 한 점이 대략 120~180냥이면, 노점에서 공방까지는 2~3점 판매면 도달한다. 테스트 중 2점 판매 후 279냥이 되어 이사 직전 상태였다.</li>
+    <li>공방에서 갤러리까지 1000냥은 배율 1.6을 감안해도 여러 점을 팔아야 한다.</li>
+    <li>갤러리 이후 추가 목표, 엔딩, 새 작업장은 없다.</li>
+  </ul>
+  <h3>저장</h3>
+  <ul>
+    <li>저장되는 값: 가진 돈, 작업장 단계.</li>
+    <li>저장되지 않는 값: 판매대 작품, 작업 중인 흙, 채색, 손님.</li>
+    <li>테스트에서 350냥 저장 후 새로고침하면 350냥이 유지되고, 이사 버튼이 활성화됐다.</li>
+  </ul>
+</section>
+
+<section id="qa">
+  <h2>6. 플레이 테스트 결과</h2>
+  <p>2026-12-23, 로컬 브라우저에서 데스크톱 1280×800과 모바일 390×844로 확인했다.</p>
+  <table>
+    <tr><th>항목</th><th>결과</th><th>메모</th></tr>
+    <tr><td>첫 화면 진입</td><td class="pass">통과</td><td>바로 물레 작업 시작. 타이틀 없음</td></tr>
+    <tr><td>성형·높이</td><td class="pass">통과</td><td>병 형태와 높이 변경 확인</td></tr>
+    <tr><td>이게 아니야 / 파편</td><td class="pass">통과</td><td>외침, 망치, 쨍, 파편, 새 흙 복귀</td></tr>
+    <tr><td>가마 성공</td><td class="pass">통과</td><td>온도 추적 시 약 9초, 채색 진입</td></tr>
+    <tr><td>가마 실패</td><td class="pass">통과</td><td>무조작 시 약 6초 후 “가마 속에서 깨져버렸어요”</td></tr>
+    <tr><td>채색·회전</td><td class="pass">통과</td><td>표면 드로잉과 좌우 회전 동작</td></tr>
+    <tr><td>진열·판매</td><td class="pass">통과</td><td>손님 방문, 구매, 잔액 증가</td></tr>
+    <tr><td>저품질 거절</td><td class="pass">통과</td><td>품질 0.30 작품은 팔리지 않음</td></tr>
+    <tr><td>판매대 4/4</td><td class="pass">통과</td><td>가득 참 안내와 오래된 작품 깨기</td></tr>
+    <tr><td>저장·이사</td><td class="pass">통과</td><td>돈/단계 유지, 공방·갤러리 배경 전환</td></tr>
+    <tr><td>모바일 레이아웃</td><td class="warn">조건부</td><td>플레이는 되지만 채색 패널이 화면을 크게 가림</td></tr>
+    <tr><td>콘솔</td><td class="warn">경고</td><td>Three.js r128에서 Lambert `flatShading` 미지원 경고 반복</td></tr>
+  </table>
+
+  <h3>테스트에서 확인된 문제</h3>
+  <ol>
+    <li><b>가마가 공간에 없다.</b> 불이 어디에 있는지가 화면에 안 보인다.</li>
+    <li><b>판매 작품이 잘 안 보인다.</b> 진열대가 작업 물레 뒤에 가려지고, 손님이 작품과 겹친다.</li>
+    <li><b>품질 정보가 없다.</b> 플레이어는 왜 팔렸는지, 왜 안 팔렸는지 숫자로 알 수 없다.</li>
+    <li><b>기본 원통은 상품이 아니다.</b> 튜토리얼 없이 시작하면 첫 작품이 계속 거절될 수 있다.</li>
+    <li><b>판매대 가득 참의 “다시 올리기”는 같은 화면을 반복한다.</b></li>
+    <li><b>온도 바늘이 가늘다.</b> 4px 표시라 초록 구간과 맞추기 어렵다.</li>
+    <li><b>저장이 반쪽이다.</b> 새로고침하면 진열 작품이 사라진다.</li>
+    <li><b>엔딩이 없다.</b> 갤러리 이후 할 일이 반복 판매뿐이다.</li>
+    <li><b>오프라인 실행이 불완전하다.</b> Three.js와 폰트를 CDN에서 불러온다.</li>
+    <li><b>모바일 채색 UI가 높다.</b> 390×844에서 상단 약 190px, 하단 약 243px를 차지했다.</li>
+  </ol>
+</section>
+
+<section id="ux">
+  <h2>7. 화면·조작·연출</h2>
+  <h3>현재 화면 구성</h3>
+  <ul>
+    <li>상단: 작업장 이름, 가진 돈, 판매대 칸, 이사 버튼, 단계 안내.</li>
+    <li>중앙: 픽셀화된 저해상도 3D. 내부 해상도는 화면의 1/3.</li>
+    <li>하단: 단계별 버튼. 성형, 소성, 채색, 파기 후 재시작.</li>
+    <li>손님 대사는 머리 위 말풍선. 판매 금액도 여기에 붙는다.</li>
+  </ul>
+  <h3>조작</h3>
+  <table>
+    <tr><th>단계</th><th>입력</th></tr>
+    <tr><td>성형</td><td>화면을 누른 채 좌우로 밀어 굵기, 입구를 상하로 끌어 높이</td></tr>
+    <tr><td>소성</td><td>하단 버튼을 누르고 있는 동안 불. 스페이스바도 동일</td></tr>
+    <tr><td>채색</td><td>작품 표면 드래그. 색 버튼, 지우개, 붓 슬라이더, 회전 버튼</td></tr>
+    <tr><td>공통</td><td>마우스와 터치. 캔버스는 pointer capture 사용</td></tr>
+  </table>
+  <h3>톤</h3>
+  <ul>
+    <li>종이색 UI, 먹선 테두리, 청자색 버튼, 붉은 위험 버튼.</li>
+    <li>실패는 벌주기보다 과장된 코미디. “이게 아니야!!”가 이 게임의 얼굴이다.</li>
+    <li>손님 말투는 구어체. 잘 팔리면 짧고 크게 반응한다.</li>
+  </ul>
+  <h3>사운드</h3>
+  <ul>
+    <li>삼각파 효과음: 성공, 판매, 이사.</li>
+    <li>파기: 톱니파 경고음, 깨지는 노이즈, 한국어 음성.</li>
+    <li>음소거, 볼륨, 설정 메뉴는 없다.</li>
+  </ul>
+</section>
+
+<section id="gap">
+  <h2>8. 현재 공백과 우선 과제</h2>
+  <p>프로토타입의 재미는 “빚고, 깨고, 팔고, 이사한다”에 이미 있다. 다음 작업은 새 장르를 붙이기보다, 이 루프가 읽히게 만드는 쪽이 맞다.</p>
+  <table>
+    <tr><th>우선</th><th>과제</th><th>이유</th></tr>
+    <tr><td>P0</td><td>첫 작품 가이드</td><td>기본 원통은 절대 안 팔린다. 시작 10초 안에 밀고 당기기를 보여줘야 한다.</td></tr>
+    <tr><td>P0</td><td>가마를 화면에 등장</td><td>소성 단계의 장소와 위험이 지금 빠져 있다.</td></tr>
+    <tr><td>P0</td><td>판매대·손님 가시성</td><td>타이쿤의 보상 장면이 물레 뒤에 숨는다.</td></tr>
+    <tr><td>P1</td><td>품질 피드백</td><td>형태, 매끈함, 채색이 가격에 어떻게 반영되는지 보여준다.</td></tr>
+    <tr><td>P1</td><td>온도 바늘·게이지 가독성</td><td>미니게임의 핵심 정보가 너무 얇다.</td></tr>
+    <tr><td>P1</td><td>진열 작품 저장</td><td>새로고침 후 판매대가 비면 장사 흐름이 끊긴다.</td></tr>
+    <tr><td>P1</td><td>모바일 채색 패널 축소</td><td>그릴 면이 보여야 채색이 성립한다.</td></tr>
+    <tr><td>P2</td><td>갤러리 이후 목표</td><td>전시 의뢰, 단골, 작품 도감, 엔딩 중 하나를 둔다.</td></tr>
+    <tr><td>P2</td><td>설정</td><td>음소거, 저장 초기화, 조작 안내 다시 보기.</td></tr>
+    <tr><td>P2</td><td>로컬 라이브러리</td><td>CDN 없이도 실행되게 한다.</td></tr>
+  </table>
+
+  <h3>다음 플레이 목표안</h3>
+  <div class="grid">
+    <div class="card"><b>초반 5분</b>가이드를 따라 첫 작품을 팔고, 공방 이사 버튼을 본다.</div>
+    <div class="card"><b>중반</b>형태 실험과 채색으로 단가를 올리고, 판매대 4칸을 운영한다.</div>
+    <div class="card"><b>후반</b>갤러리에서 높은 배율로 팔고, 대표작 또는 전시 목표를 달성한다.</div>
+  </div>
+</section>
+
+<section id="road">
+  <h2>9. 로드맵</h2>
+  <h3>마일스톤 A. 읽히는 프로토타입</h3>
+  <ul>
+    <li>시작 가이드 3장: 밀고 당기기, 가마 불, 채색 후 진열.</li>
+    <li>가마 오브젝트와 불꽃. 소성 중 물레를 숨긴다.</li>
+    <li>카메라를 살짝 조정하거나 진열대를 앞으로 옮겨 판매 장면을 보여준다.</li>
+    <li>판매 성공/실패 시 품질 한 줄 피드백.</li>
+  </ul>
+  <h3>마일스톤 B. 장사 감각</h3>
+  <ul>
+    <li>손님 유형: 관광객, 수집가, 급한 손님. 선호 형태나 색을 짧게 말한다.</li>
+    <li>작품에 이름 또는 한 줄 소개를 붙일 수 있게 한다.</li>
+    <li>판매대 작품을 저장한다.</li>
+    <li>공방·갤러리에서 손님 대기 시간이나 구매 기준을 조금 바꾼다.</li>
+  </ul>
+  <h3>마일스톤 C. 오래 하는 이유</h3>
+  <ul>
+    <li>작품 도감: 병, 사발, 접시처럼 형태 과제를 연다.</li>
+    <li>갤러리 전시 슬롯. 팔지 않고 걸어 두면 명성이 오른다.</li>
+    <li>엔딩: 인사동에서 개인전을 열면 마무리 화면.</li>
+  </ul>
+  <div class="note">마일스톤 A만 끝나도 지금 빌드는 “규칙은 있는데 설명이 없는 장난감”에서 “처음 켠 사람이 한 바퀴 돌 수 있는 게임”이 된다.</div>
+</section>
+
+<section id="tech">
+  <h2>10. 기술 사양</h2>
+  <table>
+    <tr><th>항목</th><th>내용</th></tr>
+    <tr><td>실행 파일</td><td>`도자기 장인 타이쿤.html` 단일 파일</td></tr>
+    <tr><td>렌더러</td><td>Three.js r128, WebGL, Lambert 재질, 내부 해상도 1/3 후 CSS 확대</td></tr>
+    <tr><td>카메라</td><td>Perspective 50°. 위치는 화면비에 따라 z = max(4.6, 3/aspect+2)</td></tr>
+    <tr><td>입력</td><td>Pointer Events. 소성 버튼은 키보드 스페이스 지원</td></tr>
+    <tr><td>저장</td><td>localStorage 키 `pot`</td></tr>
+    <tr><td>외부 의존</td><td>cdnjs Three.js, Google Fonts (Black Han Sans, Gowun Dodum)</td></tr>
+    <tr><td>지원 폭</td><td>데스크톱·모바일 브라우저. safe-area 여백 처리</td></tr>
+  </table>
+  <h3>유지할 구현 원칙</h3>
+  <ul>
+    <li>한 파일로 바로 열리는 가벼운 빌드를 유지한다.</li>
+    <li>물레 손맛과 “이게 아니야” 파기는 이 게임의 정체이므로 연출을 약하게 만들지 않는다.</li>
+    <li>품질 식과 판매 판정은 숨기지 말고, 플레이 결과로 이해되게 보여준다.</li>
+  </ul>
+</section>
+
+<footer>도자기 장인 타이쿤 기획서 0.1 · 현재 HTML 빌드 플레이 테스트 기준 · 2026-12-23</footer>
+</div>
+</body>
+</html>
